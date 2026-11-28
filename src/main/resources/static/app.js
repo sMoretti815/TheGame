@@ -21,8 +21,6 @@
         players: document.getElementById("players"),
         piles: document.getElementById("piles"),
         hand: document.getElementById("hand"),
-        play: document.getElementById("play"),
-        pileSelect: document.getElementById("pileSelect"),
         endTurn: document.getElementById("endTurn"),
         chat: document.getElementById("chat"),
         chatForm: document.getElementById("chatForm"),
@@ -32,7 +30,6 @@
     const model = {
         socket: null,
         state: null,
-        selectedCard: null,
         reconnectTimer: null
     };
 
@@ -61,7 +58,6 @@
                         ui.showError(message.message);
                     } else if (message.type === "state") {
                         model.state = message;
-                        model.selectedCard = null;
                         ui.render();
                     }
                 } catch {
@@ -192,28 +188,19 @@
         renderHand(state) {
             const fragment = document.createDocumentFragment();
             [...state.hand].sort((a, b) => a - b).forEach(value => {
-                const card = document.createElement("button");
-                card.type = "button";
+                const card = document.createElement("div");
                 card.className = "card";
                 card.dataset.card = String(value);
                 card.textContent = value;
                 card.draggable = rules.isMyTurn;
-                card.setAttribute("aria-label", `Carta ${value}. Trascina su una pila o selezionala.`);
-                if (model.selectedCard === value) {
-                    card.classList.add("selected");
-                    card.setAttribute("aria-pressed", "true");
-                } else {
-                    card.setAttribute("aria-pressed", "false");
-                }
+                card.setAttribute("aria-label", `Carta ${value}. Trascina su una pila.`);
                 fragment.append(card);
             });
             elements.hand.replaceChildren(fragment);
         },
 
         renderControls(state) {
-            elements.play.disabled = !rules.isMyTurn || model.selectedCard === null;
             elements.endTurn.disabled = !rules.canEndTurn();
-            elements.pileSelect.disabled = !rules.isMyTurn;
         },
 
         renderChat(state) {
@@ -229,12 +216,6 @@
             });
             elements.chat.replaceChildren(fragment);
             elements.chat.scrollTop = elements.chat.scrollHeight;
-        },
-
-        selectCard(value) {
-            model.selectedCard = model.selectedCard === value ? null : value;
-            this.renderHand(model.state);
-            this.renderControls(model.state);
         },
 
         clearDropTargets() {
@@ -258,10 +239,9 @@
 
         playCard(value, pile) {
             if (!rules.isMyTurn) return;
-            if (!Number.isInteger(value) || !Number.isInteger(pile) || pile < 0 || pile > 3) return;
-            if (gameApi.send("play", { value, pile })) {
-                model.selectedCard = null;
-            }
+            if (!Number.isInteger(value) || !model.state.hand.includes(value)) return;
+            if (!Number.isInteger(pile) || pile < 0 || pile > 3) return;
+            gameApi.send("play", { value, pile });
         },
 
         endTurn() {
@@ -291,20 +271,8 @@
             elements.join.addEventListener("click", () => actions.joinRoom());
             elements.start.addEventListener("click", () => gameApi.send("start"));
             elements.copy.addEventListener("click", () => actions.copyRoomCode());
-            elements.play.addEventListener("click", () => {
-                if (model.selectedCard === null) {
-                    ui.showError("Seleziona prima una carta.");
-                    return;
-                }
-                actions.playCard(model.selectedCard, Number(elements.pileSelect.value));
-            });
             elements.endTurn.addEventListener("click", () => actions.endTurn());
             elements.chatForm.addEventListener("submit", event => actions.sendChat(event));
-
-            elements.hand.addEventListener("click", event => {
-                const card = event.target.closest("[data-card]");
-                if (card && rules.isMyTurn) ui.selectCard(Number(card.dataset.card));
-            });
 
             elements.hand.addEventListener("dragstart", event => {
                 const card = event.target.closest("[data-card]");
