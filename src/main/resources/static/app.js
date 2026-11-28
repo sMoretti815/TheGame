@@ -30,7 +30,8 @@
     const model = {
         socket: null,
         state: null,
-        reconnectTimer: null
+        reconnectTimer: null,
+        draggedCard: null,
     };
 
     const gameApi = {
@@ -98,7 +99,16 @@
 
         canEndTurn() {
             return this.isMyTurn && model.state.playedThisTurn >= this.minimumCards;
-        }
+        },
+
+        isLegalMove(value, pile) {
+            if (pile < 0 || pile > 3) return false;
+
+            const top = model.state.tops[pile];
+
+            if (pile < 2) return value > top || top - 10;
+            return value < top || value === top;
+        },
     };
 
     const ui = {
@@ -219,8 +229,11 @@
         },
 
         clearDropTargets() {
-            elements.piles.querySelectorAll(".drag-over").forEach(pile => {
-                pile.classList.remove("drag-over");
+            elements.piles.querySelectorAll(".drag-over-illegal").forEach(pile => {
+                pile.classList.remove("drag-over-illegal");
+            });
+            elements.piles.querySelectorAll(".drag-over-legal").forEach(pile => {
+                pile.classList.remove("drag-over-legal");
             });
         }
     };
@@ -280,27 +293,42 @@
                     event.preventDefault();
                     return;
                 }
+                model.draggedCard = Number(card.dataset.card);
                 event.dataTransfer.effectAllowed = "move";
                 event.dataTransfer.setData("text/plain", card.dataset.card);
                 card.classList.add("dragging");
+                
             });
 
             elements.hand.addEventListener("dragend", event => {
                 event.target.closest("[data-card]")?.classList.remove("dragging");
+                model.draggedCard = null;
                 ui.clearDropTargets();
+                
             });
 
             elements.piles.addEventListener("dragover", event => {
                 const pile = event.target.closest("[data-pile]");
+
+                const pileIndex = Number(pile.dataset.pile);
+
                 if (!pile || !rules.isMyTurn) return;
                 event.preventDefault();
                 event.dataTransfer.dropEffect = "move";
-                pile.classList.add("drag-over");
+                if(rules.isLegalMove(model.draggedCard, pileIndex)){
+                    pile.classList.add("drag-over-legal")
+                }else{
+                    pile.classList.add("drag-over-illegal")
+                }
+            
             });
 
             elements.piles.addEventListener("dragleave", event => {
                 const pile = event.target.closest("[data-pile]");
-                if (pile && !pile.contains(event.relatedTarget)) pile.classList.remove("drag-over");
+                if (pile && !pile.contains(event.relatedTarget)){
+                     pile.classList.remove("drag-over-legal");
+                     pile.classList.remove("drag-over-illegal");
+                }
             });
 
             elements.piles.addEventListener("drop", event => {

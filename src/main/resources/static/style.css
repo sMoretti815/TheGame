@@ -352,10 +352,17 @@ footer {
     opacity: .78;
 }
 
-.pile.drag-over {
+.pile.drag-over-legal {
     border-color: #8bd5b4;
     background: #203b35;
     box-shadow: 0 0 0 3px #8bd5b455, 0 12px 28px #0004;
+    transform: translateY(-3px);
+}
+
+.pile.drag-over-illegal {
+    border-color: #e87979;
+    background: #3b2529;
+    box-shadow: 0 0 0 3px #e8797955, 0 12px 28px #0004;
     transform: translateY(-3px);
 }
 
