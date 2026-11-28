@@ -1,0 +1,9 @@
+it\thegame\websocket\GameSocketHandler.class
+it\thegame\websocket\PlayerConnection.class
+it\thegame\websocket\GameSocketHandler$RoomAction.class
+it\thegame\service\GameService.class
+it\thegame\model\Player.class
+it\thegame\service\RoomService.class
+it\thegame\model\Room.class
+it\thegame\GameApplication.class
+it\thegame\config\WebSocketConfig.class
