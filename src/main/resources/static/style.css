@@ -77,8 +77,7 @@ label {
     font-size: 12px
 }
 
-input,
-select {
+input {
     background: #101923;
     color: #f5f7fa;
     border: 1px solid #39495b;
@@ -201,10 +200,6 @@ button:disabled {
     color: #f3c878
 }
 
-.pile.selected {
-    outline: 2px solid #8bd5b4
-}
-
 .status {
     color: #b9c8d8;
     min-height: 22px;
@@ -292,27 +287,6 @@ button:disabled {
     box-shadow: 0 3px 0 #9cafa4
 }
 
-.card.selected {
-    transform: translateY(-8px);
-    border-color: #8bd5b4;
-    box-shadow: 0 0 0 3px #8bd5b455
-}
-
-.playcontrols {
-    display: flex;
-    align-items: end;
-    gap: 10px;
-    flex-wrap: wrap
-}
-
-.playcontrols label {
-    min-width: 155px
-}
-
-.playcontrols select {
-    width: 100%
-}
-
 footer {
     color: #718091;
     font-size: 11px;
@@ -356,13 +330,6 @@ footer {
         font-size: 19px
     }
 
-    .playcontrols>* {
-        flex: 1
-    }
-
-    .playcontrols label {
-        min-width: 130px
-    }
 }
 
 /* Connection state */
