@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Game Online</title><link rel="stylesheet" href="/style.css"></head>
+<body><main class="shell">
+<header><div><div class="eyebrow">GIOCO COOPERATIVO · 2–5 GIOCATORI</div><h1>THE GAME <span>ONLINE</span></h1></div><div id="connection" class="pill">Connessione…</div></header>
+<section id="lobby" class="panel">
+<h2>Entra al tavolo</h2><label>Il tuo nome<input id="name" maxlength="18" placeholder="Es. Alex"></label>
+<div class="actions"><button id="create" class="primary">Crea una stanza</button></div>
+<div class="join"><input id="code" maxlength="4" placeholder="Codice stanza"><button id="join">Entra</button></div><p id="lobbyError" class="error"></p>
+</section>
+<section id="game" hidden>
+<div class="roombar panel"><div>STANZA <strong id="roomCode">----</strong></div><button id="copy">Copia codice invito</button></div>
+<div class="layout">
+<div class="board panel"><div class="boardhead"><div><div class="eyebrow">TAVOLO CONDIVISO</div><h2>Le quattro pile</h2></div><div class="deck">MAZZO <strong id="deckCount">0</strong></div></div>
+<div class="piles" id="piles"></div><p id="status" class="status"></p><div id="startArea"><button id="start" class="primary">Avvia partita</button></div></div>
+<aside class="side">
+<div class="panel"><h3>Giocatori</h3><div id="players"></div></div>
+<div class="panel"><h3>Comunicazione</h3><div id="chat" class="chat"></div><form id="chatForm"><input id="chatText" maxlength="180" placeholder="Messaggio…"><button>Invia</button></form><small>Niente numeri: non rivelate i valori delle carte.</small></div>
+</aside></div>
+<div class="handpanel panel"><div class="handhead"><div><div class="eyebrow">LE TUE CARTE</div><h2>La tua mano</h2></div><div id="turnLabel" class="pill"></div></div><div id="hand" class="hand"></div>
+<div class="playcontrols"><label>Pila<select id="pileSelect"><option value="0">Crescente 1</option><option value="1">Crescente 2</option><option value="2">Decrescente 1</option><option value="3">Decrescente 2</option></select></label><button id="play" class="primary">Gioca carta selezionata</button><button id="endTurn">Termina turno</button></div><p id="gameError" class="error"></p></div>
+</section>
+<footer>Implementazione amatoriale non ufficiale. The Game è un gioco di Steffen Benndorf, pubblicato da Nürnberger-Spielkarten-Verlag.</footer>
+</main><script src="/app.js"></script></body></html>
