@@ -17,17 +17,16 @@ public class RoomService {
     private final SecureRandom random = new SecureRandom();
 
     public PlayerConnection createRoom(String name, WebSocketSession session) {
-        String code;
-        Room room;
-        do {
-            code = String.format("%04d", random.nextInt(10_000));
-            room = new Room(code);
-        } while (rooms.putIfAbsent(code, room) != null);
-
-        Player player = room.addPlayer(name, session.getId());
-        PlayerConnection connection = new PlayerConnection(room, player, session);
-        connections.put(session.getId(), connection);
-        return connection;
+        while (true) {
+            String code = String.format("%04d", random.nextInt(10_000));
+            Room room = new Room(code);
+            Player player = room.addPlayer(name, session.getId());
+            if (rooms.putIfAbsent(code, room) == null) {
+                PlayerConnection connection = new PlayerConnection(room, player, session);
+                connections.put(session.getId(), connection);
+                return connection;
+            }
+        }
     }
 
     public PlayerConnection joinRoom(String code, String name, WebSocketSession session) {
