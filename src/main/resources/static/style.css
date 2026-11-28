@@ -364,3 +364,61 @@ footer {
         min-width: 130px
     }
 }
+
+/* Connection state */
+.pill.connected {
+    color: #8bd5b4;
+    border-color: #426b5a;
+}
+
+.pill.disconnected {
+    color: #ff9a9a;
+    border-color: #754747;
+}
+
+/* Drag and drop */
+.pile {
+    transition: border-color .15s ease, background .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+
+.pile.not-droppable {
+    opacity: .78;
+}
+
+.pile.drag-over {
+    border-color: #8bd5b4;
+    background: #203b35;
+    box-shadow: 0 0 0 3px #8bd5b455, 0 12px 28px #0004;
+    transform: translateY(-3px);
+}
+
+.pile .drop-hint {
+    transition: color .15s ease;
+}
+
+.pile.drag-over .drop-hint {
+    color: #8bd5b4;
+    font-weight: 800;
+}
+
+.card {
+    touch-action: manipulation;
+    transition: transform .14s ease, box-shadow .14s ease, opacity .14s ease;
+}
+
+.card[draggable="true"] {
+    cursor: grab;
+}
+
+.card.dragging {
+    opacity: .42;
+    cursor: grabbing;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pile,
+    .card,
+    .pile .drop-hint {
+        transition: none;
+    }
+}
