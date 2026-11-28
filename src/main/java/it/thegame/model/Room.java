@@ -21,7 +21,7 @@ public class Room {
     public List<Player> players() { return Collections.unmodifiableList(players); }
     public int deckCount() { return deck.size(); }
     public int[] tops() { return Arrays.copyOf(tops, tops.length); }
-    public Player currentPlayer() { return started && !finished ? players.get(turn) : null; }
+    public Player currentPlayer() { return started ? players.get(turn) : null; }
     public List<ChatMessage> chatMessages() { return List.copyOf(chat); }
     public int score() { return players.stream().mapToInt(Player::handSize).sum() + deck.size(); }
 
