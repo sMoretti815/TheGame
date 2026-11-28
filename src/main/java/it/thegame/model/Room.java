@@ -7,7 +7,7 @@ public class Room {
     private final List<Player> players = new ArrayList<>();
     private final List<Integer> deck = new ArrayList<>();
     private final int[] tops = {1, 1, 100, 100};
-    private final List<Map<String, String>> chat = new ArrayList<>();
+    private final List<ChatMessage> chat = new ArrayList<>();
     private boolean started;
     private boolean finished;
     private int turn;
@@ -20,6 +20,10 @@ public class Room {
     public String code() { return code; }
     public List<Player> players() { return Collections.unmodifiableList(players); }
     public int deckCount() { return deck.size(); }
+    public int[] tops() { return Arrays.copyOf(tops, tops.length); }
+    public Player currentPlayer() { return started && !finished ? players.get(turn) : null; }
+    public List<ChatMessage> chatMessages() { return List.copyOf(chat); }
+    public int score() { return players.stream().mapToInt(Player::handSize).sum() + deck.size(); }
 
     public Player addPlayer(String name, String sessionId) {
         if (started) throw new IllegalArgumentException("La partita è già iniziata.");
@@ -103,7 +107,7 @@ public class Room {
     }
 
     public void addChatMessage(String playerName, String text) {
-        chat.add(Map.of("player", playerName, "text", text));
+        chat.add(new ChatMessage(playerName, text));
         if (chat.size() > 40) chat.remove(0);
     }
 
@@ -175,7 +179,7 @@ public class Room {
         state.put("deckCount", deck.size());
         state.put("hand", recipient.hand());
         state.put("playedThisTurn", playedThisTurn);
-        state.put("chat", List.copyOf(chat));
+        state.put("chat", chat.stream().map(message -> Map.of("player", message.player(), "text", message.text())).toList());
         state.put("isHost", isHost(recipient));
         if (finished) {
             state.put("score", players.stream().mapToInt(Player::handSize).sum() + deck.size());
