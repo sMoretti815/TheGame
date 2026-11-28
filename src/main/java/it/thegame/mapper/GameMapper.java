@@ -8,6 +8,7 @@ import it.thegame.model.Room;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import java.util.Arrays;
 
 @Component
 public class GameMapper {
@@ -30,7 +31,7 @@ public class GameMapper {
                 room.isFinished(),
                 current == null ? "" : current.id(),
                 current == null ? "" : current.name(),
-                room.tops(),
+                Arrays.stream(room.tops()).boxed().toList(),
                 room.deckCount(),
                 List.copyOf(recipient.hand()),
                 room.playedThisTurn(),
