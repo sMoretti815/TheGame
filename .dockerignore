@@ -1,0 +1,9 @@
+.git
+.gitignore
+.github
+.idea
+.vscode
+*.iml
+target
+.DS_Store
+Thumbs.db
